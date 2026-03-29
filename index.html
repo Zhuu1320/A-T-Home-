@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NỘI THẤT A&T HOME</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Be Vietnam Pro',sans-serif;}
+body{background:#0b0b0b;color:#fff;}
+a{text-decoration:none;color:inherit}
+
+/* HEADER */
+header{
+display:flex;align-items:center;justify-content:space-between;
+padding:15px 50px;border-bottom:1px solid #222;
+background:#0b0b0b;
+}
+.logo{
+display:flex;align-items:center;gap:15px;
+}
+.logo img{height:55px}
+.brand{
+font-size:22px;font-weight:700;color:#d4a017;
+}
+.sub-brand{
+font-size:12px;color:#aaa;
+}
+
+/* HERO */
+.hero{
+height:90vh;
+display:flex;align-items:center;
+padding:0 50px;
+background:linear-gradient(rgba(0,0,0,.8),rgba(0,0,0,.5)),
+url('https://images.unsplash.com/photo-1615874959474-d609969a20ed') center/cover;
+}
+.hero h1{font-size:48px;margin-bottom:15px}
+.hero span{color:#d4a017}
+.hero p{color:#ccc;margin-bottom:20px}
+
+/* BUTTON */
+.btn{
+background:#d4a017;color:#000;
+padding:14px 30px;border-radius:5px;
+font-weight:600;display:inline-block;
+}
+
+/* SECTION */
+section{padding:70px 50px}
+h2{text-align:center;color:#d4a017;margin-bottom:40px}
+
+/* TRUST */
+.trust{
+display:flex;gap:30px;text-align:center;
+}
+.trust div{flex:1;background:#111;padding:20px;border-radius:10px}
+
+/* FORM */
+.form-box{
+max-width:500px;margin:auto;
+background:#111;padding:30px;border-radius:10px;
+}
+.form-box input,.form-box textarea{
+width:100%;padding:12px;margin-bottom:15px;
+background:#222;border:none;color:#fff;
+}
+.form-box button{
+width:100%;padding:14px;
+background:#d4a017;border:none;font-weight:700;
+cursor:pointer;
+}
+
+/* FLOAT BUTTON */
+.float{
+position:fixed;right:20px;
+width:55px;height:55px;border-radius:50%;
+display:flex;align-items:center;justify-content:center;
+color:#fff;font-size:22px;z-index:999;
+}
+.mess{bottom:100px;background:#0084ff}
+.zalo{bottom:170px;background:#00aaff}
+.call{bottom:30px;background:#d4a017;color:#000}
+
+/* FOOTER */
+footer{text-align:center;padding:20px;border-top:1px solid #222;color:#777}
+
+@media(max-width:768px){
+.hero h1{font-size:32px}
+.trust{flex-direction:column}
+header{flex-direction:column;gap:10px}
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="logo">
+    <img src="logo.png">
+    <div>
+      <div class="brand">NỘI THẤT A&T HOME</div>
+      <div class="sub-brand">Tổ ấm của người tinh tế</div>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<div class="hero">
+<div>
+<h1>Thiết kế nội thất <span>sang trọng</span></h1>
+<p>Thi công trọn gói – xưởng trực tiếp – tối ưu chi phí</p>
+<a href="#form" class="btn">Nhận báo giá ngay</a>
+</div>
+</div>
+
+<!-- TRUST -->
+<section>
+<h2>Vì sao chọn A&T HOME</h2>
+<div class="trust">
+<div>✔ Xưởng sản xuất trực tiếp</div>
+<div>✔ Giá tốt hơn thị trường 10-20%</div>
+<div>✔ Bảo hành dài hạn</div>
+</div>
+</section>
+
+<!-- FORM -->
+<section id="form">
+<h2>Đăng ký nhận tư vấn miễn phí</h2>
+
+<form class="form-box" id="contactForm">
+<input name="name" type="text" placeholder="Họ tên" required>
+<input name="phone" type="tel" placeholder="Số điện thoại" required>
+<textarea name="note" placeholder="Nhu cầu của bạn"></textarea>
+<button type="submit">NHẬN BÁO GIÁ NGAY</button>
+</form>
+
+</section>
+
+<footer>
+© 2026 NỘI THẤT A&T HOME
+<br>
+<a href="https://www.facebook.com/AT.Home0502/" target="_blank">Fanpage chính thức</a>
+</footer>
+
+<!-- FLOAT BUTTON -->
+<a href="https://m.me/AT.Home0502" class="float mess" target="_blank">💬</a>
+<a href="https://zalo.me/0898825725" class="float zalo">Z</a>
+<a href="tel:0898825725" class="float call">📞</a>
+
+<!-- SCRIPT GỬI FORM NGẦM -->
+<script>
+document.getElementById("contactForm").addEventListener("submit", function(e){
+  e.preventDefault();
+
+  const name = this.querySelector('[name="name"]').value;
+  const phone = this.querySelector('[name="phone"]').value;
+  const note = this.querySelector('[name="note"]').value;
+
+  fetch("https://hook.eu1.make.com/lb49yurq47sj7d92wr2a89u6gnvwxa3o", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify({
+      name: name,
+      phone: phone,
+      note: note,
+      source: "Landing Page A&T HOME"
+    })
+  })
+  .then(res => {
+    if(res.ok){
+      alert("✅ Gửi thành công! A&T HOME sẽ liên hệ bạn ngay.");
+      document.getElementById("contactForm").reset();
+    } else {
+      alert("❌ Gửi thất bại!");
+    }
+  })
+  .catch(err => {
+    console.error(err);
+    alert("❌ Lỗi kết nối!");
+  });
+});
+</script>
+</body>
+</html>
